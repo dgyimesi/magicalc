@@ -77,6 +77,41 @@ body {
   word-break: break-all;
 }
 
+.controls-area {
+  padding: 0 10px 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.bit-width-toggle {
+  display: flex;
+  gap: 2px;
+  background-color: #333;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.bit-width-btn {
+  background-color: #3b3b3b;
+  border: none;
+  color: #ccc;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bit-width-btn:hover {
+  background-color: #454545;
+  color: white;
+}
+
+.bit-width-btn.active {
+  background-color: #0078d4;
+  color: white;
+  font-weight: 600;
+}
+
 .keypad {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

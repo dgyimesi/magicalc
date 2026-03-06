@@ -19,7 +19,7 @@
         "Input in one base updates all other base displays instantly."
       ],
       "priority": 1,
-      "passes": false
+      "passes": true
     },
     {
       "id": "CALC-002",
@@ -31,7 +31,7 @@
         "Display values should be truncated or sign-extended when switching bit-widths."
       ],
       "priority": 2,
-      "passes": false
+      "passes": true
     },
     {
       "id": "CALC-003",

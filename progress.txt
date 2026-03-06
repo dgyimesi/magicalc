@@ -1,2 +1,31 @@
 ## Codebase Patterns
-- (None yet)
+- Use `BigInt` for all calculator logic to support 64-bit arithmetic and bitwise operations.
+- Use `useProgrammerCalculator` hook to centralize state and base formatting logic.
+- Import types with `import type` or `import { type ... }` due to `verbatimModuleSyntax`.
+- Use Vitest with `jsdom` for testing React components and hooks.
+
+## 2026-03-06 15:05:24 - CALC-001
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented Multi-Base display (HEX, DEC, OCT, BIN) with real-time updates.
+- Created useProgrammerCalculator hook for state management using BigInt.
+- Implemented core keypad UI with context-aware digit disabling (partially fulfilling CALC-003).
+- Added Vitest and React Testing Library for verification.
+- Files changed: src/App.tsx, src/App.css, src/hooks/useProgrammerCalculator.ts, src/hooks/useProgrammerCalculator.test.ts, src/App.test.tsx, package.json, vite.config.ts
+- **Learnings for future iterations:**
+  - Codebase uses React 19 and Vite with TypeScript's verbatimModuleSyntax.
+  - BigInt is used for precision in bitwise operations.
+  - Vitest is the testing framework.
+---
+
+## 2026-03-06 15:17:24 - CALC-002
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented bit-width support (QWORD, DWORD, WORD, BYTE).
+- Centralized truncation and 2's complement logic in useProgrammerCalculator hook.
+- Added bit-width toggle buttons to the UI.
+- Updated BIN display to pad zeros according to bit-width.
+- Files changed: src/hooks/useProgrammerCalculator.ts, src/hooks/useProgrammerCalculator.test.ts, src/App.tsx, src/App.css, src/App.test.tsx, prd.json, vite.config.ts, src/hooks/useProgrammerCalculator.bitwidth.test.ts
+- **Learnings for future iterations:**
+  - BigInt.asUintN and BigInt.asIntN are essential for bit-width simulation.
+  - Case blocks in switch statements with local declarations need braces to avoid lint errors.
+  - Vitest config in vite.config.ts should be imported from 'vitest/config' for proper typing.
+---

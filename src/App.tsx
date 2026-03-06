@@ -1,13 +1,16 @@
-import { useProgrammerCalculator, type Base } from './hooks/useProgrammerCalculator';
+import { useProgrammerCalculator, type Base, type BitWidth } from './hooks/useProgrammerCalculator';
 import './App.css';
 
 const BASES: Base[] = ['HEX', 'DEC', 'OCT', 'BIN'];
+const BIT_WIDTHS: BitWidth[] = ['QWORD', 'DWORD', 'WORD', 'BYTE'];
 
 function App() {
   const { 
     value, 
     activeBase, 
+    bitWidth,
     setBase, 
+    setBitWidth,
     appendDigit, 
     clear, 
     formatValue 
@@ -38,6 +41,20 @@ function App() {
               <div className="base-label">{base}</div>
               <div className="base-value">{formatValue(value, base)}</div>
             </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="controls-area">
+        <div className="bit-width-toggle">
+          {BIT_WIDTHS.map((width) => (
+            <button
+              key={width}
+              className={`bit-width-btn ${bitWidth === width ? 'active' : ''}`}
+              onClick={() => setBitWidth(width)}
+            >
+              {width}
+            </button>
           ))}
         </div>
       </div>

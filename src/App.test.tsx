@@ -25,7 +25,7 @@ describe('App component', () => {
     const binVal = screen.getByText('BIN').parentElement?.querySelector('.base-value');
     
     expect(hexVal?.textContent).toBe('5');
-    expect(binVal?.textContent).toBe('101');
+    expect(binVal?.textContent).toBe('0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0101');
   });
 
   it('switches base when a row is clicked', () => {

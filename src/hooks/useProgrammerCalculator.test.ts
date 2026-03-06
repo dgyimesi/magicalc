@@ -43,7 +43,7 @@ describe('useProgrammerCalculator', () => {
     expect(result.current.formatValue(255n, 'HEX')).toBe('FF');
     expect(result.current.formatValue(255n, 'DEC')).toBe('255');
     expect(result.current.formatValue(255n, 'OCT')).toBe('377');
-    expect(result.current.formatValue(255n, 'BIN')).toBe('1111 1111');
+    expect(result.current.formatValue(255n, 'BIN')).toBe('0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 1111 1111');
   });
 
   it('deletes last digit correctly', () => {
