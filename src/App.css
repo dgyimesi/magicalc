@@ -160,4 +160,5 @@ body {
 
 .keypad button.special {
   background-color: #3b3b3b;
+  font-weight: 600;
 }

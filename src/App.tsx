@@ -1,4 +1,5 @@
 import { useProgrammerCalculator, type Base, type BitWidth } from './hooks/useProgrammerCalculator';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import './App.css';
 
 const BASES: Base[] = ['HEX', 'DEC', 'OCT', 'BIN'];
@@ -12,6 +13,7 @@ function App() {
     setBase, 
     setBitWidth,
     appendDigit, 
+    deleteLastDigit,
     clear, 
     formatValue 
   } = useProgrammerCalculator();
@@ -23,6 +25,15 @@ function App() {
     if (activeBase === 'DEC') return dValue > 9;
     return false; // HEX allows all
   };
+
+  useKeyboardShortcuts({
+    setBase,
+    setBitWidth,
+    appendDigit,
+    clear,
+    deleteLastDigit,
+    isDigitDisabled,
+  });
 
   return (
     <div className="calculator">
@@ -72,8 +83,8 @@ function App() {
         <button className="digit" onClick={() => appendDigit('7')} disabled={isDigitDisabled('7')}>7</button>
         <button className="digit" onClick={() => appendDigit('8')} disabled={isDigitDisabled('8')}>8</button>
         <button className="digit" onClick={() => appendDigit('9')} disabled={isDigitDisabled('9')}>9</button>
-        <button className="operator" disabled>Lsh</button>
-        <button className="operator" disabled>Rsh</button>
+        <button className="special" onClick={clear}>C</button>
+        <button className="special" onClick={deleteLastDigit}>⌫</button>
         <button className="special" onClick={clear}>CE</button>
 
         {/* Row 3: 4-6 + bitwise */}

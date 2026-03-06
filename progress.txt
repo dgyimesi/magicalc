@@ -29,3 +29,29 @@ Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
   - Case blocks in switch statements with local declarations need braces to avoid lint errors.
   - Vitest config in vite.config.ts should be imported from 'vitest/config' for proper typing.
 ---
+
+## 2026-03-06 15:25:00 - CALC-003
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented keypad digit disabling logic based on the active base.
+- Added visual feedback for disabled buttons (opacity and greyscale filter).
+- Created a separate test file src/App.keypad.test.tsx for comprehensive verification.
+- Added AGENTS.md in src/ to document the pattern for keypad button disabling.
+- Files changed: src/App.css, src/AGENTS.md, src/App.keypad.test.tsx, prd.json
+- **Learnings for future iterations:**
+  - Standardized the visual feedback for disabled elements to match Windows 11's styling (reduced opacity and grayscale).
+  - Use within(keypadElement) in tests to avoid duplicate element errors when digits are present in both the keypad and display.
+---
+
+## 2026-03-06 15:45:00 - CALC-004
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented standard keyboard shortcuts (F2-F5 for bases, Q/D/W/B for bit-widths).
+- Centralized shortcut logic in use KeyboardShortcuts custom hook.
+- Added C (Clear) and Backspace (Delete) buttons to the keypad.
+- Implemented conflict resolution between shortcuts and hex digits (D and B).
+- Created src/App.keyboard.test.tsx for shortcut verification.
+- Files changed: src/hooks/useKeyboardShortcuts.ts, src/App.tsx, src/App.css, src/App.keyboard.test.tsx, src/App.keypad.test.tsx, src/AGENTS.md, prd.json
+- **Learnings for future iterations:**
+  - Shortcuts for bit-width (D, B) must be ignored if they are valid digits in the current active base.
+  - When testing React components with multiple identical text elements (e.g., 'C' as a digit and 'C' as Clear), use CSS classes or more specific selectors to disambiguate.
+  - Target .active-value specifically in display tests to avoid picking up values from the multi-base summary rows.
+---

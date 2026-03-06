@@ -57,7 +57,7 @@
         "Esc to Clear (C), Del to Clear Entry (CE)."
       ],
       "priority": 4,
-      "passes": false
+      "passes": true
     },
     {
       "id": "CALC-005",

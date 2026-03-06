@@ -10,10 +10,12 @@ describe('App keypad disabling', () => {
     const keypad = getKeypad();
     // DEC is default active base
     const btnA = keypad.getByText('A') as HTMLButtonElement;
+    const btnC = keypad.getAllByText('C').find(b => b.classList.contains('digit')) as HTMLButtonElement;
     const btnF = keypad.getByText('F') as HTMLButtonElement;
     const btn9 = keypad.getByText('9') as HTMLButtonElement;
     
     expect(btnA.disabled).toBe(true);
+    expect(btnC.disabled).toBe(true);
     expect(btnF.disabled).toBe(true);
     expect(btn9.disabled).toBe(false);
   });
@@ -62,8 +64,10 @@ describe('App keypad disabling', () => {
     const keypad = getKeypad();
     const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
     digits.forEach(d => {
-      const btn = keypad.getByText(d) as HTMLButtonElement;
-      expect(btn.disabled).toBe(false);
+      // Find digit buttons specifically to avoid conflict with Clear (C) button
+      const buttons = keypad.getAllByText(d);
+      const digitBtn = buttons.find(b => b.classList.contains('digit')) as HTMLButtonElement;
+      expect(digitBtn.disabled).toBe(false);
     });
   });
 });
