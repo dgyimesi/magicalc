@@ -3,6 +3,7 @@
 - Use `useProgrammerCalculator` hook to centralize state and base formatting logic.
 - Import types with `import type` or `import { type ... }` due to `verbatimModuleSyntax`.
 - Use Vitest with `jsdom` for testing React components and hooks.
+- Use `vite-plugin-pwa` for PWA capabilities with `registerType: 'autoUpdate'`.
 
 ## 2026-03-06 15:05:24 - CALC-001
 Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
@@ -54,4 +55,17 @@ Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
   - Shortcuts for bit-width (D, B) must be ignored if they are valid digits in the current active base.
   - When testing React components with multiple identical text elements (e.g., 'C' as a digit and 'C' as Clear), use CSS classes or more specific selectors to disambiguate.
   - Target .active-value specifically in display tests to avoid picking up values from the multi-base summary rows.
+---
+
+## 2026-03-06 15:49:22 - CALC-005
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented PWA Offline Capability using vite-plugin-pwa.
+- Configured service worker to cache all essential assets (JS, CSS, HTML).
+- Created manifest file for app-like installation (standalone mode).
+- Added PWA-related meta tags to index.html for cross-platform support.
+- Files changed: vite.config.ts, index.html, src/AGENTS.md, prd.json, package.json
+- **Learnings for future iterations:**
+  - vite-plugin-pwa handles service worker registration automatically when using injectRegister: 'auto'.
+  - SVG icons are supported in PWA manifests but maskable icons require specific 'purpose' flags.
+  - Adding 'apple-mobile-web-app-capable' and related meta tags is essential for full PWA support on iOS.
 ---

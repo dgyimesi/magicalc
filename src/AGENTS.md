@@ -35,3 +35,19 @@ In cases where a shortcut key is also a valid digit in the current base (e.g., '
 ## Testing
 Shortcuts are tested in `src/App.keyboard.test.tsx`. When testing display values, use `.active-value` class or `textContent` assertions on specifically targeted elements to avoid ambiguity caused by the multi-base display.
 
+# PWA Offline Pattern
+
+This project implements PWA (Progressive Web App) capabilities using `vite-plugin-pwa` to ensure offline availability and app-like installation.
+
+## Configuration
+The PWA setup is centralized in `vite.config.ts` using the `VitePWA` plugin:
+- **Service Worker**: Automatically generated using `workbox`.
+- **Manifest**: Defines app identity, theme colors, and icons (using `vite.svg` for various sizes).
+- **Registration**: Injected at build time in `index.html`.
+
+## Meta Tags
+Additional meta tags for iOS and platform compatibility are located in `index.html` (e.g., `apple-mobile-web-app-capable`).
+
+## Testing PWA
+Verification is done via build analysis (`npm run build`) and checking for the presence of `sw.js` and `manifest.webmanifest` in the output directory. Browser-level verification for offline support can be performed by previewing the build (`npm run preview`) and using browser devtools (Network -> Offline).
+
