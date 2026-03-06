@@ -1,0 +1,117 @@
+{
+  "project_name": "OpenClaw Semantic Firewall (OCSF) Implementation",
+  "branchName": "feat/ocsf-implementation",
+  "objective": "Implement the OpenClaw Semantic Firewall (OCSF) to enforce ontology-driven business governance (Semantic Contract) on agent actions as specified in ADR 0013 (`docs/adr/0013-semantic-firewall-implementation.md`). This involves setting up an in-memory OWL reasoning engine, creating a higher-order skill wrapper for deterministic execution blocking, and implementing dynamic prompt injection to proactively teach the agent its boundaries. Developers MUST read `docs/ontology/CONCEPT.md`, `docs/ontology/OCSF_DESIGN.md` and `docs/context/ontology_and_semantic_firewall.md` before starting to understand the 'Steering vs. Brakes' philosophy and the OWL/RDF technical requirements.",
+  "target_architecture": {
+    "ontology": "Root level `/ontology` directory containing OWL (RDF/XML) files (`base.owl`, `communications.owl`, `travelers-dlp.owl`, `bridge.owl`).",
+    "reasoning_engine": "Node.js based in-memory graph database (e.g., `oxigraph` or `rdflib`) capable of executing SPARQL ASK queries.",
+    "execution_guard": "A Higher-Order Function (`ocsfWrapper`) applied to high-privilege exported skills in `skills/*/index.ts`.",
+    "prompt_injection": "A build-time or runtime script that extracts `<rdfs:comment>` from OWL rules and injects them into the agent's system prompt or tool descriptions."
+  },
+  "user_stories": [
+    {
+      "id": "OCSF-001",
+      "title": "Initialize In-Memory Reasoner & Ontology Loader",
+      "description": "As a security architect, I need a Node.js module that can load the OWL files from the `/ontology` directory into an in-memory RDF graph so that we can run SPARQL queries against it.",
+      "acceptance_criteria": [
+        "Select and install a lightweight RDF/SPARQL library (e.g., `oxigraph` or `n3/rdflib`).",
+        "Create `skills/guard/engine.ts` to load all `.owl` files from the `/ontology` directory into the graph store.",
+        "Implement a test to verify that the graph contains the triples defined in the XML files."
+      ],
+      "passes": true,
+      "priority": 1
+    },
+    {
+      "id": "OCSF-002",
+      "title": "Implement the Core Validation Logic (Hydrate-Query)",
+      "description": "As a security architect, I need a function that takes a tool intent (name + args), hydrates it into RDF triples, and queries the graph for policy violations.",
+      "acceptance_criteria": [
+        "Create `skills/guard/index.ts` containing the `SemanticFirewall` class.",
+        "Implement `validate(toolName, args, identityId)` that generates temporary triples (e.g., `_:intent rdf:type oc:toolName`).",
+        "Execute a SPARQL `ASK` query to detect if the intent falls under `oc:PolicyViolation`.",
+        "If a violation occurs, extract and return the `core:hasErrorMessage` or `rdfs:comment`."
+      ],
+      "passes": true,
+      "priority": 2
+    },
+    {
+      "id": "OCSF-003",
+      "title": "Create the Higher-Order Skill Wrapper (The Brakes)",
+      "description": "As a skill developer, I need a simple wrapper function so I can secure my tools without writing custom validation logic.",
+      "acceptance_criteria": [
+        "Implement `ocsfWrapper(toolName, fn)` in `skills/guard/index.ts`.",
+        "The wrapper must call `SemanticFirewall.validate()` before executing the inner function.",
+        "If validation fails, the wrapper must throw a specific Error (`GUARDRAIL_VIOLATION: [Reason]`).",
+        "Update `skills/outlook/index.ts` to wrap `outlook_list_messages` and test it."
+      ],
+      "passes": true,
+      "priority": 3
+    },
+    {
+      "id": "OCSF-004",
+      "title": "Dynamic Prompt Injection (The Steering Wheel)",
+      "description": "As an AI agent, I need to know the enterprise governance rules before I attempt actions, so I don't waste tokens hitting the firewall.",
+      "acceptance_criteria": [
+        "Create a script (e.g., `scripts/extract-policies.ts`) that runs a SPARQL query to find all subclasses of `PolicyViolation` and extracts their `rdfs:comment`.",
+        "Format these comments into a markdown block.",
+        "Inject this markdown block into the `PROMPT.md` or a specific file read by the agent at boot (e.g., `AGENTS.md` or a generated `GOVERNANCE.md`)."
+      ],
+      "passes": true,
+      "priority": 4
+    },
+    {
+      "id": "LOB-001",
+      "title": "Define Lobster Workflow Schema & Loader",
+      "description": "As a platform engineer, I need a robust schema and loader for Lobster workflows to ensure valid and typed execution.",
+      "acceptance_criteria": [
+        "Create `src/orchestrator/modules/lobster/schema.ts` using Zod for workflow validation.",
+        "Implement a loader that reads `.lobster` files and validates them against the schema.",
+        "Include unit tests for various valid and invalid workflow definitions."
+      ],
+      "passes": true,
+      "priority": 5
+    },
+    {
+      "id": "LOB-002",
+      "title": "Build Lobster Core Execution Engine",
+      "description": "As a platform engineer, I need a core runner that can execute tool steps in sequence with variable substitution.",
+      "acceptance_criteria": [
+        "Implement the sequential step runner in `src/orchestrator/modules/lobster/runner.ts`.",
+        "Support Handlebars-style variable substitution (e.g., `{{steps.id.output}}`).",
+        "Implement an atomic tool executor that spawns CLI processes and captures JSON output.",
+        "Add support for `foreach` loops in workflow steps."
+      ],
+      "passes": true,
+      "priority": 6
+    },
+    {
+      "id": "LOB-003",
+      "title": "Implement Checkpoints & Resumable State",
+      "description": "As a platform engineer, I need the ability to pause and resume workflows using persistent state snapshots.",
+      "acceptance_criteria": [
+        "Implement a `checkpoint` step type that halts execution and generates a `resumeToken`.",
+        "Create logic to serialize and persist the execution state to the identity's EFS workspace.",
+        "Implement a resume entry point that loads state from a token and continues execution from the correct step.",
+        "Integrate pause/resume events with the WebSocket gateway."
+      ],
+      "passes": false,
+      "priority": 7
+    },
+    {
+      "id": "LOB-004",
+      "title": "Agent-Lobster Integration & LLM-Task",
+      "description": "As a platform engineer, I need to expose Lobster workflows to the main agent and provide a structured LLM task tool.",
+      "acceptance_criteria": [
+        "Export `lobster_execute` as a first-class tool for the OpenClaw agent.",
+        "Implement an internal `llm-task` tool for structured JSON generation within workflows.",
+        "Verify end-to-end execution of a sample workflow (e.g., Email Triage)."
+      ],
+      "passes": false,
+      "priority": 8
+    }
+  ],
+  "investigation_tasks": [
+    "Evaluate Node.js RDF libraries: `oxigraph` (fast, rust-based) vs `rdflib.js` (standard, pure JS) for OWL parsing and SPARQL support.",
+    "Determine the best hook point in the OpenClaw agent execution cycle to inject the dynamic markdown governance prompt."
+  ]
+}

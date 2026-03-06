@@ -1,0 +1,80 @@
+{
+  "project_name": "Windows Programmer Calculator PWA",
+  "branchName": "feat/pwa-calculator",
+  "objective": "Recreate the Windows Programmer Calculator's Programmer mode as a high-fidelity Progressive Web App (PWA). The goal is 1:1 functional parity with the Windows 10/11 version, including 64-bit logic, multi-base representation, and standard keyboard shortcuts, built using React and TypeScript for robust bitwise operations.",
+  "target_architecture": {
+    "frontend": "React (TypeScript) with Vite for fast bundling and development.",
+    "logic": "Custom React hooks using BigInt for precise 64-bit arithmetic and bitwise operations, simulating overflow behaviors for Qword, Dword, Word, and Byte.",
+    "styling": "Vanilla CSS to mimic the Windows Fluent/Metro UI aesthetics with responsive layouts.",
+    "pwa": "Vite PWA plugin for service worker management, offline caching, and manifest generation."
+  },
+  "user_stories": [
+    {
+      "id": "CALC-001",
+      "title": "Multi-Base Real-time Display",
+      "description": "As a programmer, I want to see my input simultaneously in Hex, Dec, Oct, and Bin so I can quickly translate between bases.",
+      "acceptance_criteria": [
+        "Four rows displaying the current value in Hexadecimal, Decimal, Octal, and Binary.",
+        "Clicking a row switches the active input base.",
+        "Input in one base updates all other base displays instantly."
+      ],
+      "priority": 1,
+      "passes": false
+    },
+    {
+      "id": "CALC-002",
+      "title": "Bit-Width Support (Qword to Byte)",
+      "description": "As a low-level developer, I need to constrain my calculations to specific bit-widths to simulate register overflows.",
+      "acceptance_criteria": [
+        "Toggle between Qword (64-bit), Dword (32-bit), Word (16-bit), and Byte (8-bit).",
+        "Arithmetic must overflow/wrap according to the selected bit-width (2's complement).",
+        "Display values should be truncated or sign-extended when switching bit-widths."
+      ],
+      "priority": 2,
+      "passes": false
+    },
+    {
+      "id": "CALC-003",
+      "title": "Context-Aware Keypad",
+      "description": "As a user, I want the UI to prevent me from entering invalid digits for the current base.",
+      "acceptance_criteria": [
+        "In Dec mode, A-F are disabled.",
+        "In Oct mode, 8-9 and A-F are disabled.",
+        "In Bin mode, 2-9 and A-F are disabled.",
+        "Visual feedback (opacity/greyscale) for disabled buttons."
+      ],
+      "priority": 3,
+      "passes": false
+    },
+    {
+      "id": "CALC-004",
+      "title": "Standard Keyboard Shortcuts",
+      "description": "As a power user, I want to use the same shortcuts I use in Windows to speed up my workflow.",
+      "acceptance_criteria": [
+        "F2: Hex, F3: Dec, F4: Oct, F5: Bin (matching Windows standards).",
+        "Q: Qword, D: Dword, W: Word, B: Byte toggle shortcuts.",
+        "Standard arithmetic keys (+, -, *, /, =, Enter, Backspace).",
+        "Esc to Clear (C), Del to Clear Entry (CE)."
+      ],
+      "priority": 4,
+      "passes": false
+    },
+    {
+      "id": "CALC-005",
+      "title": "PWA Offline Capability",
+      "description": "As a user, I want to use the calculator even when I don't have an internet connection.",
+      "acceptance_criteria": [
+        "Service worker caches all essential assets (JS, CSS, HTML).",
+        "Manifest file allows 'Add to Home Screen' / 'Install' as a standalone app.",
+        "App functions fully offline after the first load."
+      ],
+      "priority": 5,
+      "passes": false
+    }
+  ],
+  "investigation_tasks": [
+    "Verify BigInt performance for rapid bitwise operations in the browser.",
+    "Research precise CSS styling to match Windows 11's Mica/Acrylic effects for a 'native' feel.",
+    "Map all edge-case overflow behaviors (e.g., division by zero, shifts beyond bit-width) to match Windows Calculator's error states."
+  ]
+}

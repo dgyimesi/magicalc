@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  display: flex;
+  place-items: flex-start;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #202020;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  background-color: #202020;
+}
+
+.display-area {
+  padding: 20px;
+  text-align: right;
+}
+
+.active-value {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  min-height: 60px;
+  word-break: break-all;
+}
+
+.base-display-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.base-row {
+  display: flex;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+}
+
+.base-row:hover {
+  background-color: #333;
+}
+
+.base-row.active {
+  border-left: 4px solid #0078d4;
+  background-color: #2d2d2d;
+}
+
+.base-label {
+  width: 50px;
+  font-size: 14px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.base-value {
+  flex: 1;
+  text-align: left;
+  font-family: 'Consolas', monospace;
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 2px;
+  background-color: #333;
+  flex: 1;
+}
+
+.keypad button {
+  background-color: #3b3b3b;
+  border: none;
+  color: white;
+  padding: 15px 5px;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  border-radius: 0;
+}
+
+.keypad button:hover {
+  background-color: #454545;
+}
+
+.keypad button:active {
+  background-color: #505050;
+}
+
+.keypad button.digit {
+  background-color: #323232;
+  font-weight: 600;
+}
+
+.keypad button:disabled {
+  color: #666;
+  cursor: default;
+  background-color: #3b3b3b;
+}
+
+.keypad button.operator {
+  background-color: #3b3b3b;
+}
+
+.keypad button.special {
+  background-color: #3b3b3b;
+}
