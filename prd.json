@@ -44,7 +44,7 @@
         "Visual feedback (opacity/greyscale) for disabled buttons."
       ],
       "priority": 3,
-      "passes": false
+      "passes": true
     },
     {
       "id": "CALC-004",
