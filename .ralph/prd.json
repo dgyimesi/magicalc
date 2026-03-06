@@ -70,7 +70,20 @@
       ],
       "priority": 5,
       "passes": true
-      }
+    },
+    {
+      "id": "CALC-006",
+      "title": "Arithmetic and Bitwise Operations",
+      "description": "As a programmer, I want to perform standard arithmetic and bitwise operations to solve technical problems.",
+      "acceptance_criteria": [
+        "Support for basic arithmetic: +, -, *, /.",
+        "Support for bitwise logic: AND, OR, XOR, NOT, Lsh, Rsh (logical shifts).",
+        "Operations must respect the current bit-width (Qword, Dword, Word, Byte) and overflow/wrap accordingly.",
+        "Equal (=) button computes the result and updates the display."
+      ],
+      "priority": 6,
+      "passes": true
+    }
   ],
   "investigation_tasks": [
     "Verify BigInt performance for rapid bitwise operations in the browser.",

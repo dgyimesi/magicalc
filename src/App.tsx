@@ -10,16 +10,22 @@ function App() {
     value, 
     activeBase, 
     bitWidth,
+    operator,
     setBase, 
     setBitWidth,
     appendDigit, 
     deleteLastDigit,
+    setOperation,
+    calculateResult,
+    negate,
+    bitwiseNot,
     clear, 
     formatValue 
   } = useProgrammerCalculator();
 
   const isDigitDisabled = (digit: string) => {
     const dValue = parseInt(digit, 16);
+    if (isNaN(dValue)) return true; // Non-hex characters are always disabled as digits
     if (activeBase === 'BIN') return dValue > 1;
     if (activeBase === 'OCT') return dValue > 7;
     if (activeBase === 'DEC') return dValue > 9;
@@ -33,6 +39,8 @@ function App() {
     clear,
     deleteLastDigit,
     isDigitDisabled,
+    calculateResult,
+    setOperation,
   });
 
   return (
@@ -91,33 +99,33 @@ function App() {
         <button className="digit" onClick={() => appendDigit('4')} disabled={isDigitDisabled('4')}>4</button>
         <button className="digit" onClick={() => appendDigit('5')} disabled={isDigitDisabled('5')}>5</button>
         <button className="digit" onClick={() => appendDigit('6')} disabled={isDigitDisabled('6')}>6</button>
-        <button className="operator" disabled>OR</button>
-        <button className="operator" disabled>XOR</button>
-        <button className="operator" disabled>NOT</button>
+        <button className={`operator ${operator === 'OR' ? 'active' : ''}`} onClick={() => setOperation('OR')}>OR</button>
+        <button className={`operator ${operator === 'XOR' ? 'active' : ''}`} onClick={() => setOperation('XOR')}>XOR</button>
+        <button className="operator" onClick={bitwiseNot}>NOT</button>
 
         {/* Row 4: 1-3 + bitwise */}
         <button className="digit" onClick={() => appendDigit('1')} disabled={isDigitDisabled('1')}>1</button>
         <button className="digit" onClick={() => appendDigit('2')} disabled={isDigitDisabled('2')}>2</button>
         <button className="digit" onClick={() => appendDigit('3')} disabled={isDigitDisabled('3')}>3</button>
-        <button className="operator" disabled>AND</button>
-        <button className="operator" disabled>Mod</button>
-        <button className="operator" disabled>CLR</button>
+        <button className={`operator ${operator === 'AND' ? 'active' : ''}`} onClick={() => setOperation('AND')}>AND</button>
+        <button className={`operator ${operator === 'Lsh' ? 'active' : ''}`} onClick={() => setOperation('Lsh')}>Lsh</button>
+        <button className={`operator ${operator === 'Rsh' ? 'active' : ''}`} onClick={() => setOperation('Rsh')}>Rsh</button>
 
         {/* Row 5: 0, signs, etc. */}
         <button className="operator" disabled>(</button>
         <button className="operator" disabled>)</button>
         <button className="digit" onClick={() => appendDigit('0')} disabled={isDigitDisabled('0')}>0</button>
-        <button className="operator" disabled>±</button>
-        <button className="operator" disabled>/</button>
-        <button className="operator" disabled>*</button>
+        <button className="operator" onClick={negate}>±</button>
+        <button className={`operator ${operator === '/' ? 'active' : ''}`} onClick={() => setOperation('/')}>/</button>
+        <button className={`operator ${operator === '*' ? 'active' : ''}`} onClick={() => setOperation('*')}>*</button>
 
         {/* Row 6: math */}
         <button className="operator" disabled>MS</button>
         <button className="operator" disabled>M+</button>
         <button className="operator" disabled>M-</button>
-        <button className="operator" disabled>-</button>
-        <button className="operator" disabled>+</button>
-        <button className="operator" disabled>=</button>
+        <button className={`operator ${operator === '-' ? 'active' : ''}`} onClick={() => setOperation('-')}>-</button>
+        <button className={`operator ${operator === '+' ? 'active' : ''}`} onClick={() => setOperation('+')}>+</button>
+        <button className="operator equals" onClick={calculateResult}>=</button>
       </div>
     </div>
   );

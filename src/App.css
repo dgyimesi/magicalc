@@ -158,6 +158,20 @@ body {
   background-color: #3b3b3b;
 }
 
+.keypad button.operator.active {
+  background-color: #0078d4;
+  color: white;
+}
+
+.keypad button.equals {
+  background-color: #0078d4;
+  font-weight: 600;
+}
+
+.keypad button.equals:hover {
+  background-color: #1a8ad4;
+}
+
 .keypad button.special {
   background-color: #3b3b3b;
   font-weight: 600;

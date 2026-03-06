@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import App from './App';
 
@@ -9,16 +9,16 @@ describe('App Keyboard Shortcuts', () => {
     // Default is DEC
     expect(screen.getByText('DEC').closest('.base-row')?.className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'F2' });
+    act(() => { fireEvent.keyDown(window, { key: 'F2' }); });
     expect(screen.getByText('HEX').closest('.base-row')?.className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'F4' });
+    act(() => { fireEvent.keyDown(window, { key: 'F4' }); });
     expect(screen.getByText('OCT').closest('.base-row')?.className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'F5' });
+    act(() => { fireEvent.keyDown(window, { key: 'F5' }); });
     expect(screen.getByText('BIN').closest('.base-row')?.className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'F3' });
+    act(() => { fireEvent.keyDown(window, { key: 'F3' }); });
     expect(screen.getByText('DEC').closest('.base-row')?.className).toContain('active');
   });
 
@@ -28,17 +28,23 @@ describe('App Keyboard Shortcuts', () => {
     // Default is QWORD
     expect(screen.getByText('QWORD').className).toContain('active');
 
-    // D for DWORD (should work in DEC mode as D is not a digit)
-    fireEvent.keyDown(window, { key: 'd' });
+    // Switch to DEC mode to ensure Q, D, W, B are not digits
+    act(() => { fireEvent.keyDown(window, { key: 'F3' }); });
+
+    // d for DWORD
+    act(() => { fireEvent.keyDown(window, { key: 'd' }); });
     expect(screen.getByText('DWORD').className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'w' });
+    // w for WORD
+    act(() => { fireEvent.keyDown(window, { key: 'w' }); });
     expect(screen.getByText('WORD').className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'b' });
+    // b for BYTE
+    act(() => { fireEvent.keyDown(window, { key: 'b' }); });
     expect(screen.getByText('BYTE').className).toContain('active');
 
-    fireEvent.keyDown(window, { key: 'q' });
+    // q for QWORD
+    act(() => { fireEvent.keyDown(window, { key: 'q' }); });
     expect(screen.getByText('QWORD').className).toContain('active');
   });
 
@@ -46,22 +52,22 @@ describe('App Keyboard Shortcuts', () => {
     render(<App />);
     
     // Switch to DEC to be sure
-    fireEvent.keyDown(window, { key: 'F3' });
+    act(() => { fireEvent.keyDown(window, { key: 'F3' }); });
 
-    fireEvent.keyDown(window, { key: '1' });
-    fireEvent.keyDown(window, { key: '2' });
-    fireEvent.keyDown(window, { key: '3' });
+    act(() => { fireEvent.keyDown(window, { key: '1' }); });
+    act(() => { fireEvent.keyDown(window, { key: '2' }); });
+    act(() => { fireEvent.keyDown(window, { key: '3' }); });
 
     // Target the active-value specifically
     const activeValue = document.querySelector('.active-value')!;
     expect(activeValue.textContent).toBe('123');
 
     // Backspace
-    fireEvent.keyDown(window, { key: 'Backspace' });
+    act(() => { fireEvent.keyDown(window, { key: 'Backspace' }); });
     expect(activeValue.textContent).toBe('12');
 
     // Clear (Esc)
-    fireEvent.keyDown(window, { key: 'Escape' });
+    act(() => { fireEvent.keyDown(window, { key: 'Escape' }); });
     expect(activeValue.textContent).toBe('0');
   });
 
@@ -69,19 +75,19 @@ describe('App Keyboard Shortcuts', () => {
     render(<App />);
     
     // Switch to HEX
-    fireEvent.keyDown(window, { key: 'F2' });
+    act(() => { fireEvent.keyDown(window, { key: 'F2' }); });
     expect(screen.getByText('HEX').closest('.base-row')?.className).toContain('active');
 
-    // Press 'D' - should input 'D', not switch to DWORD
-    fireEvent.keyDown(window, { key: 'd' });
+    // Press 'd' - should input 'D', not switch to DWORD
+    act(() => { fireEvent.keyDown(window, { key: 'd' }); });
     const activeValue = document.querySelector('.active-value')!;
     expect(activeValue.textContent).toBe('D');
     expect(screen.getByText('QWORD').className).toContain('active'); // Still QWORD
 
     // Switch to DEC
-    fireEvent.keyDown(window, { key: 'F3' });
-    // Press 'D' - should switch to DWORD
-    fireEvent.keyDown(window, { key: 'd' });
+    act(() => { fireEvent.keyDown(window, { key: 'F3' }); });
+    // Press 'd' - should switch to DWORD
+    act(() => { fireEvent.keyDown(window, { key: 'd' }); });
     expect(screen.getByText('DWORD').className).toContain('active');
   });
 });

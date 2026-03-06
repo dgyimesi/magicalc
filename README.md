@@ -2,7 +2,7 @@
 
 Magicalc is a high-fidelity Progressive Web App (PWA) that recreates the Windows Programmer Calculator's mode. It is designed for software engineers and low-level developers who need precise 64-bit logic, multi-base representation, and a native-feeling desktop experience in the browser.
 
-This project is the practical output of a workshop focused on **RALPH Loops** (Requirements, Atoms, Loop, Prototype, High-fidelity) and agentic engineering workflows.
+This project is the practical output of a workshop focused on **Ralph Loops** and agentic engineering workflows.
 
 ## 🚀 Features
 
@@ -20,12 +20,12 @@ This project is the practical output of a workshop focused on **RALPH Loops** (R
 - **PWA**: `vite-plugin-pwa` for manifest generation and offline caching.
 - **Testing**: Vitest and React Testing Library.
 
-## 🔄 RALPH Loop Context
+## 🔄 Ralph Loop Context
 
-This project serves as a demonstration of the **RALPH Loop** methodology—a framework for deconstructing complex requirements into manageable "atoms" and using agentic loops to build robust, verified software.
+This project serves as a demonstration of the **Ralph Loop** methodology—a framework for deconstructing complex requirements into manageable "atoms" and using agentic loops to build robust, verified software.
 
-Detailed documentation on the RALPH Loop philosophy and the workshop materials can be found in:
-👉 **[docs/RALPH.md](./docs/RALPH.md)**
+Detailed documentation on the Ralph Loop philosophy and the workshop materials can be found in:
+👉 **[docs/Ralph.md](./docs/Ralph.md)**
 
 ## 🚦 Getting Started
 
@@ -73,9 +73,9 @@ npm run test
 
 - `src/hooks/`: Core logic including `useProgrammerCalculator` and `useKeyboardShortcuts`.
 - `src/App.tsx`: Main UI component following Windows 11 aesthetics.
-- `.ralph/prd.json`: The "Source of Truth" PRD used during the agentic execution.
+- `.Ralph/prd.json`: The "Source of Truth" PRD used during the agentic execution.
 - `progress.txt`: Detailed log of the construction process and architectural decisions.
 - `AGENTS.md`: Technical patterns and "learnings" captured for future maintenance.
 
 ---
-*Built with ❤️ during the RALPH Loop Workshop.*
+*Built with ❤️ during the Ralph Loop Workshop.*

@@ -69,3 +69,19 @@ Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
   - SVG icons are supported in PWA manifests but maskable icons require specific 'purpose' flags.
   - Adding 'apple-mobile-web-app-capable' and related meta tags is essential for full PWA support on iOS.
 ---
+
+## 2026-03-06 16:11:01 - CALC-006
+Thread: https://ampcode.com/threads/$AMP_CURRENT_THREAD_ID
+- Implemented Arithmetic (+, -, *, /) and Bitwise (AND, OR, XOR, NOT, Lsh, Rsh) operations.
+- Updated useProgrammerCalculator hook to manage calculation state (operands, operators).
+- Enabled and connected all operator buttons in the keypad UI.
+- Added visual active state for the current operator.
+- Implemented keyboard shortcuts for arithmetic and bitwise operations.
+- Created src/hooks/useProgrammerCalculator.operators.test.ts for logic verification.
+- Files changed: src/hooks/useProgrammerCalculator.ts, src/App.tsx, src/hooks/useKeyboardShortcuts.ts, src/App.css, .ralph/prd.json, src/hooks/useProgrammerCalculator.operators.test.ts, src/App.keyboard.test.tsx
+- **Learnings for future iterations:**
+  - Standard arithmetic operators with BigInt follow standard overflow if not truncated manually (BigInt.asUintN).
+  - Division by zero must be handled manually as BigInt throws an error.
+  - When implementing chaining operations, compute the intermediate result before setting the new operator.
+  - Test user interactions with multiple 'act' calls to ensure state updates are flushed between inputs.
+---
