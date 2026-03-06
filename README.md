@@ -73,7 +73,7 @@ npm run test
 
 - `src/hooks/`: Core logic including `useProgrammerCalculator` and `useKeyboardShortcuts`.
 - `src/App.tsx`: Main UI component following Windows 11 aesthetics.
-- `prd.json`: The "Source of Truth" PRD used during the agentic execution.
+- `.ralph/prd.json`: The "Source of Truth" PRD used during the agentic execution.
 - `progress.txt`: Detailed log of the construction process and architectural decisions.
 - `AGENTS.md`: Technical patterns and "learnings" captured for future maintenance.
 
